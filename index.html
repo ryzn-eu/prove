@@ -26,7 +26,33 @@ body.horizon-desktop-promo-open #toast{bottom:265px}
 @keyframes horizon-promo-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#horizon-desktop-promo{animation:none}}
 @media(max-width:750px){#horizon-desktop-promo{right:12px;bottom:82px;width:calc(100vw - 24px);padding:17px}body.horizon-desktop-promo-open #toast{bottom:310px}}
-</style></head><body class="locked"><header><a href="#home" class="brand"><img alt="Horizon" src="https://raw.githubusercontent.com/ryzn-eu/hrzsvs/main/624E0170-9417-4758-A685-C36E38D4A78E.png"><span>Store</span></a><input id="search" type="search" placeholder="Cerca applicazioni" aria-label="Cerca applicazioni"><a href="#activity" aria-label="Attività"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><a href="#account" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></a></header><aside id="nav"></aside><main id="main"></main><nav id="mobile"></nav><dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite" role="status"></div><!-- CONFIGURAZIONE DI PRODUZIONE
+</style></head><body class="locked">
+<script>
+if (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  document.documentElement.classList.add('horizon-ios');
+}
+</script>
+<style>
+#ios-install,html.horizon-ios body > :not(#ios-install){display:none!important}
+html.horizon-ios,html.horizon-ios body.locked{margin:0;padding:0;height:auto;overflow:auto;background:#050a13}
+html.horizon-ios #ios-install{display:grid!important;place-items:center;min-height:100vh;min-height:100dvh;padding:24px 18px;box-sizing:border-box;background:radial-gradient(ellipse at top,#123467,transparent 68%);color:white;font-family:system-ui,sans-serif}
+#ios-install article{max-width:430px;padding:clamp(22px,6vw,36px);background:#0b1629;border:1px solid #264268;border-radius:26px;box-shadow:0 24px 64px #0005}
+#ios-install small{color:#92c4ff;font-size:12px;font-weight:700;letter-spacing:.1em}
+#ios-install h1{font-size:clamp(26px,7vw,34px);line-height:1.15;letter-spacing:-.04em;margin:12px 0 18px}
+#ios-install p{font-size:16px;line-height:1.55;color:#d0def5;margin:12px 0}
+#ios-install a{display:block;text-align:center;padding:15px;margin-top:24px;background:#1262db;color:white;border-radius:14px;font-weight:700;text-decoration:none}
+</style>
+<div id="ios-install" role="main">
+<article>
+<small>HORIZON STORE PER iOS</small>
+<h1>Installa Horizon Engine</h1>
+<p>Per accedere a Horizon Store su iOS, devi scaricare Horizon Engine tramite la procedura guidata.</p>
+<p>La guida semiautomatica ti spiega ogni passaggio tecnico nel dettaglio, così puoi installare facilmente Horizon Store come app nativa sul tuo dispositivo.</p>
+<a href="https://ryzn-eu.github.io/hubsoft-ios/">Installa</a>
+</article>
+</div>
+<header><a href="#home" class="brand"><img alt="Horizon" src="https://raw.githubusercontent.com/ryzn-eu/hrzsvs/main/624E0170-9417-4758-A685-C36E38D4A78E.png"><span>Store</span></a><input id="search" type="search" placeholder="Cerca applicazioni" aria-label="Cerca applicazioni"><a href="#activity" aria-label="Attività"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><a href="#account" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></a></header><aside id="nav"></aside><main id="main"></main><nav id="mobile"></nav><dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite" role="status"></div><!-- CONFIGURAZIONE DI PRODUZIONE
 # Horizon Store
 Servire la cartella via HTTPS (oppure `python -m http.server 8080` per sviluppo locale). Non sostituire index.html di LandraFashion. Lo Store richiede una sessione Firebase valida prima di mostrare il catalogo.
 
@@ -49,6 +75,8 @@ Regole da integrare senza sostituire le regole esistenti:
 <small class="hp-note">Windows 10 / 11 · 64 bit · S.B Horizon Italia</small>
 </section>
 <script type="module">
+if (!document.documentElement.classList.contains('horizon-ios')) {
+
 const config = {"apiKey": "AIzaSyBjQC2dOKySeHPEJCVjjEEHyHEUy19DRPY", "authDomain": "auramusic-hrz.firebaseapp.com", "databaseURL": "https://auramusic-hrz-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "auramusic-hrz", "storageBucket": "auramusic-hrz.firebasestorage.app", "messagingSenderId": "185420108806", "appId": "1:185420108806:web:a23111fb8972763e661f87"};
 const cloudName = "dxblnwvuq";
 const uploadPreset = "Firesocial";
@@ -157,4 +185,6 @@ root.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target;
 document.querySelector('#search').addEventListener('input',ev=>{if(!user||staff)return;query=ev.target.value;filter='Tutte';type='Tutte';if(route()!=='catalog')location.hash='catalog';else render()});addEventListener('hashchange',render);render();
 Promise.all(['app','auth','database'].map(n=>import('https://www.gstatic.com/firebasejs/11.0.2/firebase-'+n+'.js'))).then(modules=>{sdk=Object.assign({},...modules);cloud=connect({catalogStatus:t=>{status='Catalogo Firebase: '+t;console.warn(status)},catalog:v=>{remote=v||{};catalogLoaded=true;status='Firebase connesso';checked=new Date().toLocaleString('it');if(route()!=='cmr'||!cmrDirty)render()},session:(u,s)=>{authReady=true;const changed=user?.uid!==u?.uid;user=u;staff=s;if(changed||!u){catalogLoaded=false;remote={};prefs={...defaultPrefs};if(modal.open)modal.close();root.innerHTML='';location.hash=u?(s?'cmr':'home'):'account'}status='Firebase Authentication connesso';if(!u){paymentStep=false;lib={};activity=[];remote={}}else{lib={};activity=[]}render()},library:v=>{lib=v||{};if(route()!=='cmr'&&route()!=='account')render()},activity:v=>{activity=Object.values(v||{}).sort((a,b)=>b.time-a.time);if(route()!=='cmr'&&route()!=='account')render()},prefs:v=>{prefs={...defaultPrefs,...(v||{})};if(route()!=='cmr'||!cmrDirty)render()},error:t=>{status=t;toast(t)}})}).catch(()=>{authReady=true;authFailed=true;status='Firebase non raggiungibile.';render()});
 
+
+}
 </script></body></html>
