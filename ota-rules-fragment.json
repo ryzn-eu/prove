@@ -1,0 +1,14 @@
+{
+  "horizonStore": {
+    "v1": {
+      "ota": {
+        "releases": {
+          ".read": true,
+          "$release": {
+            ".write": "auth != null && auth.token.email === 'dev@infohorizon.it' && auth.token.email_verified === true"
+          }
+        }
+      }
+    }
+  }
+}
